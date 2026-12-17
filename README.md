@@ -9,8 +9,6 @@
 - SQLite 3 (встроенная, по умолчанию)
 - Bootstrap-подобный собственный CSS
 
-Без Docker, без Redis, без Node.js, без обязательного PostgreSQL.
-
 ## Быстрый старт (Windows)
 
 1. Дважды щёлкнуть `start.bat`.
