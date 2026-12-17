@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Допуск к экзамену</h3>
+    <a href="{% url 'exam_export_excel' %}" class="btn btn-success">Экспорт в Excel</a>
+</div>
+<div class="card">
+    <table class="table mb-0">
+        <thead><tr><th>ФИО</th><th>Группа</th><th>Практика (ч)</th><th>Норматив</th><th>Теория (ч)</th><th>Неявок</th><th>Средний балл</th></tr></thead>
+        <tbody>
+            {% for s in eligible %}
+            <tr>
+                <td>{{ s.student.full_name }}</td>
+                <td>№{{ s.student.group.number }}</td>
+                <td>{{ s.practice_hours }}</td>
+                <td>{{ s.norm_practice }}</td>
+                <td>{{ s.theory_hours }}</td>
+                <td>{{ s.no_shows }}</td>
+                <td>{% if s.avg_grade %}{{ s.avg_grade|floatformat:2 }}{% else %}—{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-4">Пока никто не выполнил норматив</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

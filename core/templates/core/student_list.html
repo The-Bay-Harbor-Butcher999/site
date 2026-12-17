@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h3>Ученики</h3>
+<div class="card">
+    <table class="table mb-0">
+        <thead><tr><th>ФИО</th><th>Группа</th><th>Практика (ч / норматив)</th><th>Прогресс</th><th>Неявок</th><th>Средний балл</th><th></th></tr></thead>
+        <tbody>
+            {% for s in stats_list %}
+            <tr>
+                <td>{{ s.student.full_name }}</td>
+                <td>№{{ s.student.group.number }}</td>
+                <td>{{ s.practice_hours }} / {{ s.norm_practice }}</td>
+                <td>{{ s.percent }}%</td>
+                <td>{{ s.no_shows }}</td>
+                <td>{% if s.avg_grade %}{{ s.avg_grade|floatformat:2 }}{% else %}—{% endif %}</td>
+                <td><a href="{% url 'student_card' s.student.id %}" class="btn btn-sm btn-outline-primary">Карточка</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-4">Учеников нет</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

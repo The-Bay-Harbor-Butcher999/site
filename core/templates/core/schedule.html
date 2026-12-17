@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h3>Расписание занятий</h3>
+{% if user.is_admin %}
+<div class="card mb-4">
+    <div class="card-header">Добавить занятие в расписание</div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {% if lesson_form.errors %}<div class="form-errors">{{ lesson_form.errors }}</div>{% endif %}
+            {{ lesson_form.as_p }}
+            <button type="submit" class="btn btn-success btn-sm">+ Добавить занятие</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+<div class="card">
+    <table class="table table-striped mb-0">
+        <thead><tr><th>Дата и время</th><th>Тип</th><th>Группа</th><th>Инструктор</th><th>Автомобиль</th><th>Место</th><th>Длит.</th>{% if user.is_student %}<th>Действие</th>{% endif %}</tr></thead>
+        <tbody>
+            {% for l in lessons %}
+            <tr>
+                <td>{{ l.lesson_date|date:"d.m.Y" }} {{ l.lesson_time|time:"H:i" }}</td>
+                <td>{{ l.type }}</td>
+                <td>№{{ l.group.number }}</td>
+                <td>{{ l.instructor.full_name }}</td>
+                <td>{% if l.car %}{{ l.car }}{% else %}—{% endif %}</td>
+                <td>{{ l.place }}</td>
+                <td>{{ l.duration_hours }} ч</td>
+                {% if user.is_student %}<td><a href="{% url 'enrollment_create' %}?lesson_id={{ l.id }}" class="btn btn-sm btn-success">Записаться</a></td>{% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="8" class="text-center text-muted py-4">Занятий пока нет</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

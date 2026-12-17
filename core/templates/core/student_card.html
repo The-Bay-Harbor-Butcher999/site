@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h3>Карточка ученика: {{ stats.student.full_name }}</h3>
+<div class="card mb-4">
+    <div class="card-body">
+        <p><strong>Группа:</strong> №{{ stats.student.group.number }} — {{ stats.student.group.program }}</p>
+        <p><strong>Статус:</strong> {{ stats.student.status }}</p>
+        <p><strong>Практика:</strong> {{ stats.practice_hours }} ч из {{ stats.norm_practice }} ч ({{ stats.percent }}%)</p>
+        <p><strong>Теория:</strong> {{ stats.theory_hours }} ч из {{ stats.norm_theory }} ч</p>
+        <p><strong>Неявок:</strong> {{ stats.no_shows }}</p>
+        <p><strong>Средний балл:</strong> {% if stats.avg_grade %}{{ stats.avg_grade|floatformat:2 }}{% else %}—{% endif %}</p>
+    </div>
+</div>
+<div class="card">
+    <div class="card-header">Ближайшие записи</div>
+    <ul class="list-group list-group-flush">
+        {% for e in stats.upcoming %}
+        <li class="list-group-item">
+            {{ e.lesson.lesson_date|date:"d.m.Y" }} {{ e.lesson.lesson_time|time:"H:i" }} — {{ e.lesson.type }},
+            {{ e.lesson.instructor.full_name }} ({{ e.status }})
+            <a href="{% url 'enrollment_detail' e.id %}" class="btn btn-sm btn-outline-primary">Открыть</a>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">Ближайших записей нет</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
